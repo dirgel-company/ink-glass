@@ -83,7 +83,7 @@ const { sky, drop, mountSky } = (() => {
 
   function mountSky(canvas                   ) {
     const still = matchMedia('(prefers-reduced-motion: reduce)');
-    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
     if (!gl) return;
 
     const compile = (type        , source        ) => {
@@ -313,7 +313,7 @@ const mountPanels = (() => {
   function mountPanels() {
     const root = document.documentElement;
     const canvas = document.querySelector                   ('[data-panels]');
-    const gl = canvas?.getContext('webgl', { antialias: false, premultipliedAlpha: true, powerPreference: 'low-power' });
+    const gl = canvas?.getContext('webgl', { antialias: false, premultipliedAlpha: true, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
     if (!canvas || !gl) return;
 
     const compile = (type        , source        ) => {
@@ -402,7 +402,7 @@ const mountPanels = (() => {
     const place = () => {
       const width = document.documentElement.clientWidth;
       const room = Math.round(innerHeight * 0.22);
-      const total = document.documentElement.scrollHeight;
+      const total = document.body.offsetHeight; // not scrollHeight: the canvas itself would hold the page tall
       const want = Math.min(innerHeight + room * 2, total);
       const spare = Math.min(room, (want - innerHeight) / 2);
       const edgeTop = scrollY - top;
