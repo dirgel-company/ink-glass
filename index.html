@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dirgel ink glass</title>
+  <link rel="stylesheet" href="ink-glass.css">
+  <style>
+    body { font: 17px/1.55 system-ui, sans-serif; }
+    .content { width: min(100% - 40px, 960px); margin: 0 auto; padding: 96px 0; }
+    h1 { margin: 0 0 12px; font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.1; letter-spacing: -0.03em; }
+    h2 { margin: 0 0 8px; font-size: 1.4rem; }
+    p { max-width: 34em; margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; margin-top: 56px; }
+    .glass-panel { min-height: 160px; }
+  </style>
+</head>
+<body>
+  <canvas data-sky aria-hidden="true"></canvas>
+  <canvas class="ink-panels" data-panels aria-hidden="true" hidden></canvas>
+
+  <section>
+    <div class="content">
+      <h1>Ink glass</h1>
+      <p>Liquid glass, metaballs and aurora in one material. Move the pointer to an edge, or click the background.</p>
+      <div class="grid">
+        <div class="glass-panel" style="--p: #e5243b"><h2>Red light</h2><p>One custom property gives a panel its own aurora.</p></div>
+        <div class="glass-panel" style="--p: #22a95a"><h2>Green light</h2><p>Neighbouring panels reach for each other.</p></div>
+        <div class="glass-panel" style="--p: #8b5cf6"><h2>Violet light</h2><p>The edge bends the sky behind it.</p></div>
+        <div class="glass-panel"><h2>No colour</h2><p>Plain silver glass.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light">
+    <div class="content">
+      <h1>On silver</h1>
+      <div class="grid">
+        <div class="glass-panel"><h2>Same glass</h2><p>A section with the class “light” turns it over.</p></div>
+        <div class="glass-panel"><h2>Marble behind</h2><p>The edge bends the pattern under it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="ink-glass.js"></script>
+  <script>
+    InkGlass.start();
+    const seen = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) if (isIntersecting) target.classList.add('is-in');
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.glass-panel').forEach((panel) => seen.observe(panel));
+    addEventListener('click', (event) => {
+      if (!event.target.closest('.glass-panel, a, button')) InkGlass.drop(event.clientX, event.clientY);
+    });
+  </script>
+</body>
+</html>

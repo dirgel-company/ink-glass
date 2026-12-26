@@ -1,0 +1,68 @@
+/* Dirgel ink glass. Ink #0e1526, silver #e6e9ef. */
+
+body {
+  margin: 0;
+  background: #0e1526;
+  color: #e6e9ef;
+}
+
+[data-sky] {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100lvh;
+  pointer-events: none;
+}
+
+/* The panels canvas lies above section backgrounds and below .content. */
+.ink-panels {
+  position: absolute;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ink-panels[hidden] {
+  display: none;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.light {
+  background: #e6e9ef url("marble.webp") center top / 1024px;
+  color: #0e1526;
+}
+
+/* How a panel looks without WebGL. */
+.glass-panel {
+  padding: 28px;
+  border: 1px solid rgb(141 154 184 / 40%);
+  border-radius: 28px;
+  background: rgb(10 16 30 / 60%);
+}
+
+.light .glass-panel {
+  background: rgb(250 251 253 / 70%);
+}
+
+/* With WebGL the canvas draws the glass; the element only holds the content. */
+.ink-glass .glass-panel {
+  border-color: transparent;
+  background: none;
+  opacity: 0;
+  transition: opacity 0.75s ease-out 0.42s;
+}
+
+.ink-glass .glass-panel.is-in {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .glass-panel {
+    border-radius: 22px;
+  }
+}
